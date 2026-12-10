@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'documind',
+    name: 'DocuMind',
+    tagline: 'Ask questions about your documents. Get answers with citations, or an honest refusal.',
+    year: '2026',
+    tier: 'major',
+    category: 'ai-tooling',
+    status: 'active',
+    description:
+      'An event-driven RAG system. Uploaded documents are chunked and published to Kafka, an indexer embeds them into PostgreSQL with pgvector, and a query service retrieves the closest chunks and has an LLM answer with numbered citations. Three Spring Boot services, a React front end, and the guardrails treated as the main feature: an answer that cites nothing, or a question the documents do not cover, is refused rather than guessed at.',
+    highlights: [
+      'Kafka between ingest and indexing, with idempotent producers, keyed partitioning, retry with backoff and a dead-letter topic, so one bad chunk does not stall the pipeline.',
+      'Guardrails for prompt injection, both typed by the user and hidden inside an uploaded document, plus out-of-scope refusal and a check that every citation points at a chunk that was actually retrieved.',
+      'A golden-set evaluation gate in CI. Retrieval and refusal accuracy are tested like any other behaviour, against a deterministic offline model, so CI needs no API key.',
+      'docker-compose end-to-end smoke test in GitHub Actions; Kubernetes manifests with an AKS overlay, validated but not yet deployed to a live cluster.',
+    ],
+    tech: ['Java 21', 'Spring Boot 3', 'Kafka', 'PostgreSQL / pgvector', 'React', 'TypeScript', 'Docker', 'Kubernetes'],
+    links: [],
+  },
+  {
     slug: 'claudecompanion',
     name: 'ClaudeCompanion',
     tagline: 'Drive Claude Code from your phone without the code leaving your machine.',
