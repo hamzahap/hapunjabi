@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'coursebridge',
+    name: 'CourseBridge',
+    tagline: 'Interactive lessons that launch from Canvas and send grades back to its gradebook.',
+    year: '2026',
+    tier: 'major',
+    category: 'tools',
+    status: 'active',
+    description:
+      'An LTI 1.3 tool for Canvas. Instructors build lessons out of rich text, video and images with inline multiple-choice checks for understanding, place them into a module from inside Canvas, and learner scores flow back to the gradebook. Most of the work is the protocol: the launch is an OIDC handshake plus a signed JWT that has to be verified properly, or anyone can claim to be an instructor. It is tested end to end against a strict simulated LMS rather than a live Canvas instance, which is the honest next step.',
+    highlights: [
+      'Full LTI 1.3 launch validation: OIDC third-party login, RS256 signature checked against the platform JWKS, single-use state and nonce, and iss/aud/azp/exp/deployment checks, with a test for each way a launch can be rejected.',
+      'Deep Linking returns a signed JWT so Canvas creates the module item and the gradebook column; Assignment and Grade Services posts scores using a signed client assertion, with retries and visible failure instead of silently lost grades.',
+      'Instructional design built into the editor: Gagné and Merrill lesson templates, Bloom\'s-taxonomy checks on objective verbs, and a report of objectives no question tests.',
+      'CI runs the whole flow (deep link, learner launch, attempt, score in the gradebook) over HTTP against a simulated platform, then again against the docker-compose stack with PostgreSQL. Ships with a faculty quick-start guide.',
+    ],
+    tech: ['TypeScript', 'Node.js', 'Express', 'React', 'PostgreSQL', 'LTI 1.3', 'Docker', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'documind',
     name: 'DocuMind',
     tagline: 'Ask questions about your documents. Get answers with citations, or an honest refusal.',
