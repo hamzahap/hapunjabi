@@ -283,6 +283,26 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'invoiceflow',
+    name: 'InvoiceFlow',
+    tagline: 'Reads supplier invoices, matches them to POs and receipts, and only auto-posts the ones it can prove are safe.',
+    year: '2026',
+    tier: 'major',
+    category: 'ai-tooling',
+    status: 'active',
+    description:
+      'A multi-agent accounts-payable pipeline in .NET 8 and Semantic Kernel. It handles text-layer PDF invoices and UBL XML e-invoices. An orchestrator agent hands each invoice to extraction, three-way matching, fraud-screening and posting agents in turn. Each agent sees only its own tools and has to answer in a fixed JSON shape. The models never get the last word: tools record the facts they found, and deterministic guardrails can make the posting decision stricter but never looser. CI runs everything against a deterministic offline model. The Azure OpenAI provider and the Bicep templates are written and compile, but have not been run against a live Azure deployment yet.',
+    highlights: [
+      'Explicit handoffs: the orchestrator\'s routing choice is checked against an allowed graph, so a model that tries to skip the fraud screen gets overridden, and the override is logged.',
+      'Tool calls run in a bounded loop rather than auto-invoked, so every call shows up in the decision record with its arguments, result and latency.',
+      'Guardrails hold or reject on low-confidence fields, price/quantity/receipt mismatches, a bank account that differs from vendor master, and duplicates. Each one writes a recorded reason.',
+      'An evaluation gate over 56 labelled invoices (including a held-out layout the reader was never tuned on) reports per-field accuracy, match precision/recall and error analysis against a naive baseline. The build fails on any regression or any unsafe auto-post. Current result: 0 unsafe auto-posts, versus 6 for the baseline.',
+      'Bicep for an Azure AI Foundry resource with a pinned model deployment, key auth disabled and a managed identity with least-privilege RBAC. It is validated in CI but not yet deployed.',
+    ],
+    tech: ['C#', '.NET 8', 'Semantic Kernel', 'Azure OpenAI', 'PdfPig', 'UBL', 'xUnit', 'Bicep', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'assethub',
     name: 'AssetHub',
     tagline: 'Track who has which laptop, where it should be, and what the last audit actually found.',
