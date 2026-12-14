@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'assethub',
+    name: 'AssetHub',
+    tagline: 'Track who has which laptop, where it should be, and what the last audit actually found.',
+    year: '2026',
+    tier: 'major',
+    category: 'tools',
+    status: 'active',
+    description:
+      'An asset-management app for company equipment: check-out and return, physical audits, and reports on overdue and missing kit. React and TypeScript on the front, an Express API that serves both REST and GraphQL, and SQL Server underneath, where the business rules live in T-SQL stored procedures instead of the Node layer. It ships as a package that PowerShell scripts deploy to IIS on Windows Server. CI runs that deployment for real on a Windows runner. That run uses an in-memory data store, because GitHub only runs SQL Server containers on Linux, so SQL Server is tested in a separate job.',
+    highlights: [
+      'Stored procedures own the rules: only available assets can be checked out (with row locks, so two concurrent check-outs cannot both win, plus a filtered unique index as a backstop), an audit that cannot find an asset marks it missing, and reports use GROUPING SETS and ROW_NUMBER for totals and latest-audit discrepancies.',
+      'Versioned, checksummed migrations, each applied in its own transaction. CI runs them against a real SQL Server 2022 instance, along with a broken-migration rollback test and the full API on top.',
+      'One JWT auth and role check shared by the REST route middleware and the GraphQL resolver guards. The same repository contract tests run against the stored procedures and against the in-memory fake used for unit tests.',
+      'PowerShell build, deploy and rollback: immutable release folders, a per-environment web.config transform with secrets taken from the environment, and a health-checked cut-over. In CI a deliberately broken release fails its health check and is rolled back automatically through IIS.',
+    ],
+    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'GraphQL', 'SQL Server', 'T-SQL', 'PowerShell', 'IIS', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'coursebridge',
     name: 'CourseBridge',
     tagline: 'Interactive lessons that launch from Canvas and send grades back to its gradebook.',
