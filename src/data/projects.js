@@ -283,6 +283,26 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'patchpilot',
+    name: 'PatchPilot',
+    tagline: 'A CI agent that fixes broken builds, vulnerable dependencies and leaked secrets by opening a PR you still have to review.',
+    year: '2026',
+    tier: 'major',
+    category: 'ai-tooling',
+    status: 'active',
+    description:
+      'A TypeScript agent that runs in GitHub Actions. It reads what CI reported (TypeScript build errors, npm audit advisories, gitleaks findings), proposes a minimal fix through a tool-calling loop, and opens a labelled pull request for a human to review. The model never gets the last word. The pipeline re-runs the tests itself, plus a re-audit or re-scan where relevant, and discards the change with a recorded reason if anything fails. CI runs on a deterministic offline model with narrow rules: apply the compiler\'s own "did you mean" suggestion, bump to the advisory\'s first patched version within the same major, or move a literal into an environment variable. An OpenAI-compatible client is implemented and tested against a local fake server, but has not been run against a live provider.',
+    highlights: [
+      'Every push runs an end-to-end job per demo project: a seeded failing build, a vulnerable dependency and a leaked secret. The agent opens a real PR, and a separate script checks it out fresh, re-runs the tests and audit or scan, and checks labels and attribution. Then it closes the PR.',
+      'Guardrails live in code, not the prompt. Edits are limited to allow-listed paths, commands must be exact allow-listed strings, each edit is charged against a diff budget, and a push to main or any protected branch is refused before a branch is even created.',
+      'Secret values never reach the model, the log or the PR. They are redacted, and the model calls a tool that does the replacement locally. The PR says the credential still has to be rotated.',
+      'Attribution: agent commits carry git trailers with the run id, model, findings and the SHA-256 of the prompt and tool-call log, and the log is attached to the PR. A CI gate fails if an agent commit lacks them, or if a human commit claims them.',
+      'Its own CI also runs gitleaks over history, npm audit and a CycloneDX SBOM. The audit gate caught a vulnerable test-runner version during the build, and it was upgraded.',
+    ],
+    tech: ['TypeScript', 'Node.js', 'GitHub Actions', 'gitleaks', 'npm audit', 'CycloneDX', 'Vitest'],
+    links: [],
+  },
+  {
     slug: 'fieldtasks',
     name: 'FieldTasks',
     tagline: 'Flutter field-task app built around the production plumbing: GraphQL, secure tokens, Sentry, Fastlane.',
