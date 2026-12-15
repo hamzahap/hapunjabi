@@ -283,6 +283,26 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'campuspulse',
+    name: 'CampusPulse',
+    tagline: 'Flags students who may need academic support, explains every flag, and refuses to ship a model that fails its gates.',
+    year: '2026',
+    tier: 'major',
+    category: 'data',
+    status: 'active',
+    description:
+      'An end-to-end ML pipeline on the public UCI Student Performance dataset (1,044 records, two Portuguese schools). An Airflow DAG runs PySpark ingestion and feature engineering. It then trains scikit-learn baselines and a PyTorch network, tracks every run in MLflow, and promotes the best one through the MLflow model registry, but only if it passes held-out and fairness gates. A FastAPI service returns each risk score with SHAP explanations. It is a portfolio project on a small public dataset, not something used by a school.',
+    highlights: [
+      'CI runs the whole DAG with `airflow dags test`: Spark, three candidates, selection, evaluation, registry promotion, model card and serving export. The serving image is then built from that run\'s champion and deployed to a kind cluster with the Kubernetes manifests, and a smoke test goes through the Service.',
+      'The split and the CV folds are grouped by student, because 366 students appear in both the maths and Portuguese files. Candidates are compared on grouped cross-validation, and the test split is scored once. The selected logistic regression reached test ROC-AUC 0.917 and recall 0.75.',
+      'Sex is never a model input; it is used only for the fairness audit. The audit reports per-group recall, false-positive rate and flag rate with bootstrap intervals. Groups too small to measure (8 rural positives) are reported rather than gated. A failed gate registers the version but never moves the champion alias.',
+      'A DistilBERT model is fine-tuned to triage student feedback. It scores macro-F1 0.909 against 0.508 for a keyword baseline, on a labelled set that is synthetic: written for the project, not collected from students.',
+      'Azure ML and SageMaker training-job definitions are validated offline with each provider\'s own schema tooling. They have not been submitted to a cloud account.',
+    ],
+    tech: ['Python', 'Apache Airflow', 'PySpark', 'scikit-learn', 'PyTorch', 'Hugging Face', 'MLflow', 'SHAP', 'FastAPI', 'Docker', 'Kubernetes', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'patchpilot',
     name: 'PatchPilot',
     tagline: 'A CI agent that fixes broken builds, vulnerable dependencies and leaked secrets by opening a PR you still have to review.',
