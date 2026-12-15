@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'fieldtasks',
+    name: 'FieldTasks',
+    tagline: 'Flutter field-task app built around the production plumbing: GraphQL, secure tokens, Sentry, Fastlane.',
+    year: '2026',
+    tier: 'major',
+    category: 'mobile',
+    status: 'active',
+    description:
+      'A small Flutter app for field technicians: sign in, see assigned jobs, move each one from to-do to done. The screens are simple on purpose. The work is in the layers around them: a GraphQL client behind a repository interface, the session token in Keychain/Keystore-backed secure storage, crash reporting and performance tracing through Sentry, and a Fastlane pipeline that GitHub Actions runs on every push. Android is verified in CI, including on an emulator. The iOS target exists but has not been built, and nothing has been sent to a live Sentry project yet; the Sentry SDK is exercised in tests with events captured in memory.',
+    highlights: [
+      'Status changes are optimistic: the row updates immediately, and a failed mutation rolls it back, shows a snackbar and reports the error. A test covers two racing taps, so a late failure cannot overwrite a newer change.',
+      'The token only ever lives in flutter_secure_storage. It is attached per request by an AuthLink and cleared on sign-out or when the server says the session expired. Backup and cleartext traffic are disabled, and a non-https API URL is refused.',
+      'Sentry is behind a Telemetry interface with typed analytics events. Credentials are scrubbed before sending. Sentry 10 silently drops classic transactions by default, so the trace lifecycle is set explicitly and a test asserts that transactions are produced.',
+      'Fastlane lanes run analyze, format, tests and an obfuscated release APK with split debug symbols. Tests hit an in-memory fake of the GraphQL schema both in-process and over real HTTP on a loopback port, so CI needs no backend and no secrets.',
+    ],
+    tech: ['Flutter', 'Dart 3', 'GraphQL', 'graphql_flutter', 'Sentry', 'flutter_secure_storage', 'Fastlane', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'invoiceflow',
     name: 'InvoiceFlow',
     tagline: 'Reads supplier invoices, matches them to POs and receipts, and only auto-posts the ones it can prove are safe.',
