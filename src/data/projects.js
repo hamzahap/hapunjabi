@@ -283,6 +283,26 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'bawaba',
+    name: 'Bawaba',
+    tagline: 'A bilingual Arabic/English Flutter student app: one university sign-in, a schedule, and notifications that open the right screen.',
+    year: '2026',
+    tier: 'major',
+    category: 'mobile',
+    status: 'active',
+    description:
+      'A Flutter app where a student signs in once with their university account (OpenID Connect), sees their class schedule and announcements, and gets a notification when something new is posted. The whole interface mirrors to right-to-left in Arabic and the language switches at runtime. With no configuration it runs against an in-process fake university, an identity provider plus a student API, so it builds and tests with no backend. It has not been connected to a real university identity provider, and CI builds and tests Android only.',
+    highlights: [
+      'Sign-in is the authorization code flow with PKCE, written as a small Dart client: discovery, state and nonce checks, ID-token claim validation, refresh-token rotation and revocation on sign-out. Only the browser hop is a plugin. Tokens live in the Keychain / Android Keystore.',
+      'The OIDC tests run over a real loopback socket against the fake identity provider: a forged state is rejected before the code is redeemed, a code works once and only with its PKCE verifier, concurrent requests share one refresh, and replaying a rotated-out refresh token signs the user out.',
+      'Every screen is widget-tested in English and Arabic: the text direction flips and the leading element moves from the left to the right. A source check fails the build on left/right-only padding or alignment.',
+      'Notification taps, bawaba:// links and the post-login return all pass through one route allowlist, so a link opened while signed out lands on the right announcement after sign-in. The notifications are local (checked on launch and resume); there is no push service.',
+      'When the API is unreachable the last schedule is shown with an "offline, data from 09:12" banner. CI runs analyze and 57 tests, builds a release APK, and runs an integration test on an Android emulator.',
+    ],
+    tech: ['Flutter', 'Dart', 'go_router', 'OpenID Connect / PKCE', 'flutter_secure_storage', 'flutter_local_notifications', 'ARB / gen-l10n', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'asknotes',
     name: 'AskNotes',
     tagline: 'A native Android notes app whose assistant answers only from your notes, and shows which ones.',
