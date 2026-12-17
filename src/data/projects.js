@@ -283,6 +283,26 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'asknotes',
+    name: 'AskNotes',
+    tagline: 'A native Android notes app whose assistant answers only from your notes, and shows which ones.',
+    year: '2026',
+    tier: 'major',
+    category: 'mobile',
+    status: 'active',
+    description:
+      'A Kotlin and Jetpack Compose notes app with an assistant for asking questions about your own notes and summarising them. A question is matched against the notes on the device, only the most relevant ones are sent to the model, and the answer streams into a chat screen with chips for the notes it cites. It works with OpenAI or Anthropic using a key the user enters, or in an offline demo mode that needs no key. The tests and CI use that offline mode; the OpenAI and Anthropic clients are tested against mocked streams, not the live APIs.',
+    highlights: [
+      'The app only talks to an LlmProvider interface that returns a Flow of streamed text. The OpenAI and Anthropic clients each parse their own server-sent events over OkHttp, and an offline provider answers deterministically from the retrieved notes.',
+      'Retrieval is BM25 over the notes on the device: no index, no embeddings, no extra network call. If nothing matches, the app refuses without calling the model. The trade-off is that a reworded question with no shared words will miss.',
+      'The model must cite note ids and reply NOT_FOUND when the notes do not cover the question. Cited ids are checked against the notes that were actually sent, and anything else is dropped. Note text is escaped so it cannot close its tag and pose as instructions.',
+      'Stop cancels the HTTP request, not just the UI. A test serves a stream that never finishes and checks that the server sees the connection close.',
+      'CI runs JVM tests for the ViewModels, repositories and both HTTP clients, builds the APK, and runs Compose UI tests on an emulator: ask a question, wait for the streamed answer and its citation, open the cited note.',
+    ],
+    tech: ['Kotlin', 'Jetpack Compose', 'Coroutines/Flow', 'OkHttp', 'DataStore', 'OpenAI API', 'Anthropic API', 'JUnit', 'MockWebServer', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'campuspulse',
     name: 'CampusPulse',
     tagline: 'Flags students who may need academic support, explains every flag, and refuses to ship a model that fails its gates.',
