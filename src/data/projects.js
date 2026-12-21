@@ -283,6 +283,26 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'payrollcore',
+    name: 'PayrollCore',
+    tagline: 'HR, timecards and a monthly payroll run, written as PL/SQL packages and tested against a real Oracle database.',
+    year: '2026',
+    tier: 'major',
+    category: 'data',
+    status: 'active',
+    description:
+      'A payroll engine that lives entirely in Oracle: PL/SQL packages for employees, grades and date-tracked assignments, weekly timecards that go through submit, approve and reject, and a monthly run that prorates basic pay, pays approved overtime and applies earnings and deductions defined as data. Every push starts Oracle Database 23ai Free in Docker, installs the schema from versioned scripts and runs the utPLSQL suites. It is a portfolio project, not Oracle E-Business Suite: one currency, monthly periods, no tax rules.',
+    highlights: [
+      'Assignments are date-tracked: a change end-dates the current row and opens a new one, so a mid-month promotion is paid as two prorated slices instead of overwriting history.',
+      'Earnings and deductions are rows with a calculation method (flat, percent of basic, percent of gross, overtime), a processing order and optional per-employee entries, so a new allowance is a data change.',
+      'A run is idempotent per period and all-or-nothing: it takes a savepoint, and if any employee fails (deductions larger than pay, say) nothing from the run is left behind. Tests prove both.',
+      'Payslips and the payroll register are XML built with SQL/XML functions; audit triggers record every change to assignments and to approved timecards, including direct DML that skips the packages.',
+      'CI installs the schema twice to prove the install is re-runnable, then runs 49 utPLSQL tests and an end-to-end demo payroll on Oracle 23ai Free.',
+    ],
+    tech: ['Oracle Database 23ai', 'PL/SQL', 'utPLSQL', 'SQL/XML', 'Docker', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'bawaba',
     name: 'Bawaba',
     tagline: 'A bilingual Arabic/English Flutter student app: one university sign-in, a schedule, and notifications that open the right screen.',
