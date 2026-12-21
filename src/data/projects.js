@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'groundedqa',
+    name: 'GroundedQA',
+    tagline: 'Document Q&A that cites its sources, and refuses when the answer is not actually in them.',
+    year: '2026',
+    tier: 'major',
+    category: 'ai-tooling',
+    status: 'active',
+    description:
+      'A Python RAG service: LlamaIndex parses PDF and Markdown, chunks it and stores embeddings in Chroma, and a FastAPI endpoint returns answers with citations down to the PDF page. The point of the project is the two things around retrieval. One is an evaluation harness that runs a versioned question set across a matrix of prompts, models and chunking settings. The other is a set of guardrails that turn an unsupported answer into a refusal with a reason. It is a portfolio build over a small synthetic handbook, not a production deployment.',
+    highlights: [
+      'An experiment is a YAML matrix. Every combination runs through the same pipeline the API uses and is scored on retrieval hit rate, faithfulness, citation accuracy, fact recall and correct refusals. Each run writes JSON and Markdown comparison reports, and CI fails if a gated metric drops.',
+      'Retrieved chunks are scanned for prompt-injection patterns before they reach the prompt. The model must return JSON that validates against a schema, with one repair retry. Citations must point at sources it was actually shown, and every answer sentence must be supported by the cited text.',
+      'Faithfulness is lexical, which keeps it deterministic and cheap enough to run on every request. The README states the trade-off: a paraphrase that reuses the source words but flips the meaning would pass.',
+      'OCI Generative AI (Cohere and generic chat formats, embeddings) and OpenAI sit behind one interface with a deterministic offline fake. CI runs the tests, the gated eval and a Docker end-to-end check with no secrets. The OCI adapter is tested against stub clients, not a live tenancy.',
+    ],
+    tech: ['Python', 'LlamaIndex', 'FastAPI', 'Chroma', 'OCI Generative AI', 'OpenAI API', 'pytest', 'Docker', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'payrollcore',
     name: 'PayrollCore',
     tagline: 'HR, timecards and a monthly payroll run, written as PL/SQL packages and tested against a real Oracle database.',
