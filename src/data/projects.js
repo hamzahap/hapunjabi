@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'legacybridge',
+    name: 'LegacyBridge',
+    tagline: 'Moving a .NET Framework app to ASP.NET Core one route at a time, with tests that prove nothing changed.',
+    year: '2026',
+    tier: 'major',
+    category: 'tools',
+    status: 'active',
+    description:
+      'A permit-request app for a city permit office, written twice on purpose: first as a .NET Framework 4.8 ASP.NET MVC 5 app on Entity Framework 6 and WCF, then migrated to ASP.NET Core 8 and EF Core with the strangler-fig pattern. A YARP reverse proxy decides route by route which version answers, and both run against the same SQL Server database, where the business rules live in T-SQL stored procedures. It is a portfolio build with seed data, not a live government system.',
+    highlights: [
+      'Characterization tests: 19 API scenarios run against the legacy MVC controllers on EF6 and against the ASP.NET Core API on EF Core, each on a fresh SQL Server database, and both must match the same snapshots approved from the legacy output. Legacy quirks that consumers rely on, like 200 on create and PascalCase JSON, are kept on purpose.',
+      'The old WCF SOAP contract now runs on CoreWCF with the same namespace and operations. Requests are checked against an XSD before deserialization, so malformed or out-of-order elements get a SOAP fault instead of being silently dropped.',
+      'Entra ID sign-in (OpenID Connect) for the pages and bearer tokens for the API, with an app role for approvals. An approval emails the applicant and creates a calendar event through Microsoft Graph. Both sit behind fakes so CI needs no tenant, which also means they are tested by configuration and request-shape tests, not against a live tenant.',
+      'OWASP controls each have a test: antiforgery on form posts, parameterized SQL only (a source scan fails the build on raw SQL), CSP and security headers, HTML encoding of stored input, role checks. A Windows CI job deploys all three sites to IIS with PowerShell and compares the old and new apps end to end.',
+    ],
+    tech: ['C#', '.NET Framework 4.8', 'ASP.NET MVC 5', 'ASP.NET Core 8', 'EF6', 'EF Core', 'SQL Server', 'T-SQL', 'CoreWCF', 'YARP', 'Microsoft Graph', 'Entra ID', 'IIS', 'PowerShell', 'xUnit', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'groundedqa',
     name: 'GroundedQA',
     tagline: 'Document Q&A that cites its sources, and refuses when the answer is not actually in them.',
