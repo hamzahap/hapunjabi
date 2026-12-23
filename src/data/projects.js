@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'alertpilot',
+    name: 'AlertPilot',
+    tagline: 'An agent that triages Wazuh SIEM alerts, and can only propose a response until an analyst approves it.',
+    year: '2026',
+    tier: 'major',
+    category: 'ai-tooling',
+    status: 'active',
+    description:
+      'A self-hosted SOC triage agent. It pulls alerts from the Wazuh indexer and investigates each one with read-only tools: OpenSearch queries for related events on the same host, user and source IP, indicator enrichment from a local threat-intel feed, and a lookup in the Wazuh agent inventory. It ends with a structured verdict and a Markdown report. Response actions (isolate host, disable account, open ticket) are queued as proposals, and only an analyst with the right role can approve them. Every prompt, tool call and decision goes into a hash-chained, append-only audit table in PostgreSQL. It is a portfolio build tested against replayed sample logs, not a production SOC deployment.',
+    highlights: [
+      'CI starts a Wazuh 4.9 manager and indexer in Docker Compose and replays sshd logs (a brute force followed by a successful login, an internal typo, and a line carrying a prompt-injection payload) into real Wazuh alerts. AlertPilot then ingests and triages those alerts, gets an approval over HTTPS and delivers the approved action to a webhook. The indexer user it runs as is shown to get 403 on writes and deletes.',
+      'The safety controls are structural rather than model-dependent. Log data sits in nonce-tagged envelopes it cannot close, tool arguments are strict schemas, queries can only pivot on entities from decoded alert fields, and action targets must be entities of the investigation. An adversarial corpus of 20 cases runs against a fake model that does whatever the injected text says.',
+      'Approval rules come from a policy file: approver roles per action, and two distinct approvers for disabling an account or isolating a critical asset. Postgres triggers and grants block edits to the audit table, and the hash chain detects changes made even with the triggers disabled. A test with six racing approvers proves an action executes exactly once.',
+      'Models sit behind one interface: Ollama for local open-weight models, an OpenAI-compatible hosted API, or an offline fake for CI. A live CI job runs a 1.5B model on CPU, where it usually hits the step budget and escalates to a human. A 3B model on a local GPU completes the investigation. The hosted-API adapter is tested against a local capture server, not a live key. Containment is handed to a SOAR/EDR webhook; actual isolation is out of scope.',
+    ],
+    tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Wazuh', 'OpenSearch', 'Ollama', 'OpenAI API', 'Fastify', 'Docker Compose', 'Vitest', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'legacybridge',
     name: 'LegacyBridge',
     tagline: 'Moving a .NET Framework app to ASP.NET Core one route at a time, with tests that prove nothing changed.',
