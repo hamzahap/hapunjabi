@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'spdesk',
+    name: 'SPDesk',
+    tagline: 'A SharePoint Online request portal: SPFx web parts, a SharePoint list, and approvals that are code you can test.',
+    year: '2026',
+    tier: 'major',
+    category: 'tools',
+    status: 'active',
+    description:
+      'An internal service-request portal shipped as two SharePoint Framework web parts. In the first, staff submit IT, access, facilities, HR and finance requests and track them. In the second, approvers approve, reject or return requests, and a fulfilment team works the approved ones. Requests live in a SharePoint list read and written with PnPjs. Microsoft Graph, through MSGraphClientV3, handles people search, finds the approver (the requester\'s manager) and sends notification emails. The approval rules are an explicit state machine in TypeScript rather than a Power Automate flow. It is a portfolio build tested offline and has not been deployed to a live Microsoft 365 tenant.',
+    highlights: [
+      'The approval state machine is a table of transitions plus pure functions. Tests cover every allowed transition, reject every other action and status combination, and enforce segregation of duties, so nobody can approve a request raised for themselves.',
+      'SharePoint and Graph sit behind interfaces with in-memory fakes, and updates carry the item\'s ETag. When two approvers act at once, the second gets a conflict instead of silently overwriting. Graph tests assert the exact request paths, filters and sendMail payload.',
+      'An offline UI test drives the real React components end to end: submit in the portal, approve in the queue, start and complete as fulfilment, then check that the requester sees Completed.',
+      'The list schema is a versioned PnP provisioning template. It is validated against the PnP XSD and loaded by the PnP engine, and a unit test fails if it drifts from the TypeScript data layer. One command runs the checks, the 62 Jest tests and the production build, then inspects the packaged .sppkg.',
+    ],
+    tech: ['SPFx', 'SharePoint Online', 'React', 'TypeScript', 'Fluent UI', 'PnPjs', 'Microsoft Graph', 'PnP PowerShell', 'Jest', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'alertpilot',
     name: 'AlertPilot',
     tagline: 'An agent that triages Wazuh SIEM alerts, and can only propose a response until an analyst approves it.',
