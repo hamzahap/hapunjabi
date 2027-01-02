@@ -283,6 +283,25 @@ export const projects = [
     links: [{ label: 'Repo', url: `${GH}/QueryPilot` }],
   },
   {
+    slug: 'workorderhub',
+    name: 'WorkOrderHub',
+    tagline: 'Maintenance work orders across three clients of one API: an Angular app, a WPF desk client and MySQL underneath.',
+    year: '2027',
+    tier: 'major',
+    category: 'tools',
+    status: 'active',
+    description:
+      'A work-order system for building maintenance. Requesters raise jobs and supervisors assign and close them in an Angular app. Technicians work their queue in a WPF desktop client. Both call the same ASP.NET Core 8 Web API, which stores everything in MySQL through EF Core and the Pomelo provider. The lifecycle (open, assigned, in progress, completed, closed, or cancelled) is enforced in one domain class, and every change is checked against the version the client last saw. It is a portfolio build that runs locally and in CI and has not been deployed anywhere.',
+    highlights: [
+      'The API and the WPF client share one C# DTO and route library, so a renamed field breaks the desk build instead of a technician\'s screen. An integration test drives the desk client\'s own API client and view models against the real API.',
+      'Integration tests host the API against a real MySQL server, never an in-memory stand-in. They check role policies (403), rows you may not see (404), stale versions (409), utf8mb4 text, and that EXPLAIN on the technician queue actually picks its composite index.',
+      'The Angular app uses reactive forms, lazy routes, functional route guards and a JWT interceptor that only sends the token to same-origin API calls and sends you to login on a 401. It is covered by 34 Jasmine/Karma specs.',
+      'The WPF view models live in a plain .NET 8 library and are unit tested against a fake API. CI builds and tests all three parts, the WPF job on a Windows runner, then runs a Playwright test through the browser against a fresh MySQL.',
+    ],
+    tech: ['Angular', 'TypeScript', 'C#', 'ASP.NET Core 8', 'EF Core', 'MySQL', 'WPF', 'MVVM', 'xUnit', 'Jasmine/Karma', 'Playwright', 'GitHub Actions'],
+    links: [],
+  },
+  {
     slug: 'spdesk',
     name: 'SPDesk',
     tagline: 'A SharePoint Online request portal: SPFx web parts, a SharePoint list, and approvals that are code you can test.',
